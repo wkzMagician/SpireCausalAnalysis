@@ -1,0 +1,26 @@
+# Python & tooling caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local editor / MCP / decompiler tools
+.serena/
+.tools/
+.vscode/
+.idea/
+
+# Local data, outputs, and temporary artifacts
+data/
+outputs/
+*.log
+*.part
+*.writing
+*.tmp
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db

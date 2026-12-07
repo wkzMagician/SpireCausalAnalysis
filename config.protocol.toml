@@ -1,0 +1,36 @@
+versions = ["v0.113.0", "v0.113.1"]
+# Original two-tier high-skill protocol configuration.
+cohort_policy = "two_tier"
+exogenous_whitelist = true
+character = "FOOL"
+ascension = 10
+folds = 5
+seed = 20261129
+min_cell_n = 50
+svd_dimensions = 10
+relic_svd_dims = 5
+propensity_l2 = 2.0
+outcome_l2 = 2.0
+propensity_clip = 0.03
+z = 1.645
+lower_quantile = 0.125
+upper_quantile = 0.875
+stage_upper_quantile = 0.95
+mcid = 0.015
+# S1: first act, local floor <= 8; a boss reward always belongs to S2.
+act1_early_last_floor = 8
+merge_phases = false
+strict_min_runs = 20
+strict_min_wr = 0.50
+fallback_min_runs = 10
+fallback_min_wr = 0.35
+gold_coverage_target = 0.80
+history_prior_wins = 2.0
+history_prior_losses = 2.0
+# Only OTHER runs completed before this run began can inform U.
+history_pre_run_only = true
+min_arm_n = 8
+min_boundary_n = 30
+min_cluster_n = 5
+min_arm_ess = 8.0
+max_smd = 0.10
