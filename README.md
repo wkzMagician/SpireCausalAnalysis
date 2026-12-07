@@ -52,6 +52,26 @@ python -m venv .venv
 
 `demo` 命令会生成 960 局带模拟标记的合成数据并完整执行准备、交叉拟合、校准、REML 收缩与报告输出，结果位于 `outputs/demo/analysis/`（模拟数据仅用于管线验证，不代表真实卡牌强度）。
 
+## 实验数据集下载（GitHub Releases）
+
+本研究所使用的 **愚者（FOOL）`v0.113.0` + `v0.113.1` / A10 / 标准单人** 全部轨迹及复现配套数据（数据来源：Spire Codex 公开导出）已打包发布在 GitHub Releases：
+
+- **Release 页面**：[v0.113 愚者 A10 轨迹与复现数据集 (`v0.1.0-data`)](https://github.com/wkzMagician/SpireCausalAnalysis/releases/tag/v0.1.0-data)
+- **压缩包直链**：[`fool-v0.113-a10-native-and-repro.tar.gz`](https://github.com/wkzMagician/SpireCausalAnalysis/releases/download/v0.1.0-data/fool-v0.113-a10-native-and-repro.tar.gz)（约 12.63 MB，附 `SHA256SUMS.txt`）
+
+压缩包内含 26 个文件，解压至仓库根目录即自动落位到 `data/`：
+- `data/native-study/pool/shards/`：全部 3,252 局 `v0.113.0`/`v0.113.1` 愚者 A10 标准单人原生 `.run` 轨迹分片（8 个 `.jsonl.gz`，含 1,348 局可识别账号对局 + 1,904 局匿名对局）
+- `data/causal-v2/combined-runs.jsonl` & `data/rerun-20261130-wr20/verified/runs.jsonl`：合并前向重建后的 1,314 局标准决策轨迹与 309 局官方回放核验轨迹
+- `data/player-history/history.jsonl`：候选账号全版本 A10 标准单人历史战绩（37,237 条）
+- `data/raw/definitions/`、`data/rerun-20261130-wr20/verified/cards.json`、`data/archived/v0.113.1/zhs/cards.json`、`data/reference/metrics-v0.113.*.json`：匹配补丁版本的中英文卡库、角色/遗物定义与原生 Lift 指标
+
+下载并解压到仓库根目录后，即可直接复现全部实验与图表：
+
+```powershell
+# 在仓库根目录解压（Windows 10/11 与 Linux/macOS 均自带 tar）
+tar -xzf fool-v0.113-a10-native-and-repro.tar.gz
+```
+
 ## 数据采集与真实实验流程
 
 FOOL 是 **public-beta 原生角色**，本项目使用上游归档定义并校验 Git blob SHA 与文件 SHA256，确保卡库与目标补丁版本严格一致。
